@@ -1,1 +1,1018 @@
+/* =========================================
+JAYKUNS LOUNGE
+MAIN WEBSITE STYLESHEET
+========================================= */
 
+/* GOOGLE FONT FALLBACK */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    }
+
+:root {
+–black: #111111;
+–dark: #1b1b1b;
+–brown: #593d2b;
+–brown-light: #8b674b;
+–champagne: #c7a77b;
+–white: #ffffff;
+–light: #f7f6f3;
+–gray: #777777;
+–border: #e8e5df;
+}
+
+html {
+scroll-behavior: smooth;
+scroll-padding-top: 90px;
+}
+
+body {
+font-family: ‘DM Sans’, sans-serif;
+color: var(–black);
+background: var(–white);
+line-height: 1.7;
+}
+
+img {
+width: 100%;
+display: block;
+object-fit: cover;
+}
+
+a {
+text-decoration: none;
+color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+font: inherit;
+}
+
+button {
+cursor: pointer;
+}
+
+.container {
+width: 90%;
+max-width: 1200px;
+margin: auto;
+}
+
+.section-padding {
+padding: 100px 0;
+}
+
+/* =========================================
+HEADER
+========================================= */
+
+.header {
+width: 100%;
+height: 85px;
+background: var(–white);
+position: sticky;
+top: 0;
+z-index: 1000;
+box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+}
+
+.nav-container {
+height: 100%;
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+
+.logo {
+font-family: ‘Playfair Display’, serif;
+font-size: 25px;
+font-weight: 700;
+letter-spacing: 2px;
+color: var(–black);
+line-height: 1.1;
+}
+
+.logo span {
+display: block;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 10px;
+letter-spacing: 6px;
+color: var(–brown);
+text-align: center;
+}
+
+.navbar {
+display: flex;
+align-items: center;
+gap: 30px;
+}
+
+.navbar a {
+font-size: 13px;
+font-weight: 600;
+transition: 0.3s;
+}
+
+.navbar a:hover {
+color: var(–brown-light);
+}
+
+.nav-button {
+background: var(–black);
+color: var(–white);
+padding: 13px 24px;
+font-size: 12px;
+font-weight: 600;
+transition: 0.3s;
+}
+
+.nav-button:hover {
+background: var(–brown);
+}
+
+.menu-toggle {
+display: none;
+background: none;
+border: none;
+font-size: 23px;
+color: var(–black);
+}
+
+/* =========================================
+HERO SECTION
+========================================= */
+
+.hero {
+min-height: 650px;
+height: 85vh;
+max-height: 850px;
+background:
+url(‘images/lounge.jpg’)
+center/cover no-repeat;
+position: relative;
+display: flex;
+align-items: center;
+}
+
+.hero-overlay {
+position: absolute;
+inset: 0;
+background: linear-gradient(
+90deg,
+rgba(0,0,0,0.85),
+rgba(0,0,0,0.55),
+rgba(0,0,0,0.15)
+);
+}
+
+.hero-content {
+position: relative;
+z-index: 2;
+color: var(–white);
+max-width: 750px;
+margin-left: 10%;
+padding: 40px 20px;
+animation: fadeUp 1s ease;
+}
+
+.hero-subtitle,
+.section-subtitle {
+color: var(–champagne);
+font-size: 12px;
+font-weight: 700;
+letter-spacing: 4px;
+margin-bottom: 18px;
+}
+
+.hero h1 {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(48px, 7vw, 85px);
+line-height: 1.1;
+margin-bottom: 25px;
+}
+
+.hero h1 span {
+color: var(–champagne);
+}
+
+.hero-description {
+font-size: 15px;
+max-width: 500px;
+color: #eeeeee;
+margin-bottom: 35px;
+}
+
+.hero-buttons {
+display: flex;
+flex-wrap: wrap;
+gap: 15px;
+}
+
+.primary-button,
+.secondary-button {
+padding: 15px 25px;
+font-size: 12px;
+font-weight: 700;
+transition: 0.3s;
+}
+
+.primary-button {
+background: var(–champagne);
+color: var(–black);
+}
+
+.primary-button:hover {
+background: var(–white);
+}
+
+.secondary-button {
+border: 1px solid var(–white);
+color: var(–white);
+}
+
+.secondary-button:hover {
+background: var(–white);
+color: var(–black);
+}
+
+.hero-bottom {
+position: absolute;
+bottom: 25px;
+left: 10%;
+right: 10%;
+display: flex;
+justify-content: space-between;
+color: var(–white);
+font-size: 12px;
+z-index: 2;
+}
+
+.hero-bottom i {
+color: var(–champagne);
+margin-right: 7px;
+}
+
+/* =========================================
+BOOKING INFO
+========================================= */
+
+.booking-info {
+background: var(–black);
+color: var(–white);
+padding: 35px 0;
+}
+
+.booking-info-container {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 25px;
+}
+
+.booking-info-item {
+display: flex;
+align-items: center;
+gap: 15px;
+}
+
+.booking-info-item i {
+color: var(–champagne);
+font-size: 27px;
+}
+
+.booking-info-item h3 {
+font-size: 14px;
+}
+
+.booking-info-item p {
+font-size: 11px;
+color: #bbbbbb;
+}
+
+/* =========================================
+SECTION HEADINGS
+========================================= */
+
+.section-heading {
+text-align: center;
+max-width: 650px;
+margin: 0 auto 55px;
+}
+
+.section-heading h2,
+.about-content h2,
+.booking-text h2 {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(30px, 4vw, 43px);
+line-height: 1.25;
+margin-bottom: 18px;
+}
+
+.section-heading > p:last-child {
+color: var(–gray);
+font-size: 14px;
+}
+
+/* =========================================
+ABOUT SECTION
+========================================= */
+
+.about-container {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 80px;
+align-items: center;
+}
+
+.about-image {
+position: relative;
+}
+
+.about-image img {
+height: 450px;
+}
+
+.experience-box {
+position: absolute;
+bottom: -25px;
+right: -20px;
+background: var(–brown);
+color: var(–white);
+padding: 25px 35px;
+text-align: center;
+}
+
+.experience-box h3 {
+font-family: ‘Playfair Display’, serif;
+font-size: 22px;
+}
+
+.experience-box p {
+font-size: 11px;
+}
+
+.about-content > p:not(.section-subtitle) {
+color: var(–gray);
+font-size: 14px;
+margin-bottom: 18px;
+}
+
+.text-button {
+display: inline-block;
+margin-top: 20px;
+color: var(–brown);
+font-size: 13px;
+font-weight: 700;
+}
+
+.text-button i {
+margin-left: 8px;
+transition: 0.3s;
+}
+
+.text-button:hover i {
+margin-left: 15px;
+}
+
+/* =========================================
+ROOMS SECTION
+========================================= */
+
+.rooms {
+background: var(–light);
+}
+
+.rooms-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 25px;
+}
+
+.room-card {
+background: var(–white);
+overflow: hidden;
+transition: 0.3s;
+border: 1px solid var(–border);
+}
+
+.room-card:hover {
+transform: translateY(-8px);
+box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+}
+
+.room-image {
+height: 250px;
+position: relative;
+overflow: hidden;
+}
+
+.room-image img {
+height: 100%;
+transition: 0.5s;
+}
+
+.room-card:hover .room-image img {
+transform: scale(1.05);
+}
+
+.room-tag {
+position: absolute;
+top: 18px;
+left: 18px;
+background: var(–brown);
+color: var(–white);
+padding: 7px 13px;
+font-size: 10px;
+font-weight: 700;
+letter-spacing: 1px;
+}
+
+.vip-tag {
+background: var(–black);
+}
+
+.room-details {
+padding: 25px;
+}
+
+.room-details h3 {
+font-family: ‘Playfair Display’, serif;
+font-size: 23px;
+margin-bottom: 10px;
+}
+
+.room-details > p {
+color: var(–gray);
+font-size: 13px;
+min-height: 65px;
+}
+
+.room-price {
+margin: 20px 0;
+color: var(–brown);
+}
+
+.room-price h4 {
+font-size: 20px;
+}
+
+.room-price span {
+font-size: 12px;
+color: var(–gray);
+}
+
+.room-button {
+display: block;
+text-align: center;
+background: var(–black);
+color: var(–white);
+padding: 13px;
+font-size: 12px;
+font-weight: 600;
+transition: 0.3s;
+}
+
+.room-button:hover {
+background: var(–brown);
+}
+
+.room-note {
+text-align: center;
+margin-top: 35px;
+color: var(–gray);
+font-size: 13px;
+}
+
+/* =========================================
+FACILITIES
+========================================= */
+
+.facilities-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 20px;
+}
+
+.facility-card {
+border: 1px solid var(–border);
+padding: 35px 25px;
+transition: 0.3s;
+}
+
+.facility-card:hover {
+background: var(–black);
+color: var(–white);
+transform: translateY(-5px);
+}
+
+.facility-card i {
+font-size: 30px;
+color: var(–brown-light);
+margin-bottom: 20px;
+}
+
+.facility-card h3 {
+font-family: ‘Playfair Display’, serif;
+font-size: 20px;
+margin-bottom: 10px;
+}
+
+.facility-card p {
+color: var(–gray);
+font-size: 13px;
+}
+
+.facility-card:hover p {
+color: #cccccc;
+}
+
+/* =========================================
+GALLERY
+========================================= */
+
+.gallery {
+background: var(–light);
+}
+
+.gallery-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+grid-auto-rows: 250px;
+gap: 15px;
+}
+
+.gallery-grid img {
+height: 100%;
+transition: 0.4s;
+cursor: pointer;
+}
+
+.gallery-grid img:hover {
+transform: scale(1.02);
+}
+
+/* =========================================
+BOOKING SECTION
+========================================= */
+
+.booking {
+background: var(–black);
+color: var(–white);
+}
+
+.booking-container {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 70px;
+align-items: center;
+}
+
+.booking-text > p:not(.section-subtitle) {
+color: #cccccc;
+font-size: 14px;
+margin-bottom: 25px;
+}
+
+.booking-contact p {
+margin: 15px 0;
+font-size: 14px;
+}
+
+.booking-contact i {
+color: var(–champagne);
+margin-right: 12px;
+}
+
+.booking-form {
+background: var(–white);
+color: var(–black);
+padding: 35px;
+}
+
+.booking-form h3 {
+font-family: ‘Playfair Display’, serif;
+font-size: 25px;
+margin-bottom: 25px;
+}
+
+.form-group {
+margin-bottom: 18px;
+}
+
+.form-group label {
+display: block;
+font-size: 12px;
+font-weight: 700;
+margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+width: 100%;
+padding: 13px;
+border: 1px solid var(–border);
+outline: none;
+background: #fafafa;
+font-size: 13px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+border-color: var(–brown);
+}
+
+.form-row {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 15px;
+}
+
+.booking-submit {
+width: 100%;
+padding: 15px;
+background: var(–brown);
+color: var(–white);
+border: none;
+font-weight: 700;
+font-size: 13px;
+transition: 0.3s;
+}
+
+.booking-submit:hover {
+background: var(–black);
+}
+
+.form-note {
+color: var(–gray);
+font-size: 11px;
+margin-top: 15px;
+}
+
+/* =========================================
+CONTACT
+========================================= */
+
+.contact-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 25px;
+}
+
+.contact-card {
+text-align: center;
+padding: 30px 20px;
+border: 1px solid var(–border);
+}
+
+.contact-card i {
+font-size: 27px;
+color: var(–brown-light);
+margin-bottom: 15px;
+}
+
+.contact-card h3 {
+font-family: ‘Playfair Display’, serif;
+margin-bottom: 8px;
+}
+
+.contact-card p {
+color: var(–gray);
+font-size: 13px;
+overflow-wrap: anywhere;
+}
+
+.contact-buttons {
+display: flex;
+justify-content: center;
+gap: 15px;
+margin-top: 35px;
+flex-wrap: wrap;
+}
+
+.contact-button,
+.whatsapp-button {
+padding: 14px 25px;
+color: var(–white);
+font-size: 13px;
+font-weight: 600;
+}
+
+.contact-button {
+background: var(–black);
+}
+
+.whatsapp-button {
+background: #168b55;
+}
+
+.contact-button i,
+.whatsapp-button i {
+margin-right: 8px;
+}
+
+/* =========================================
+FOOTER
+========================================= */
+
+.footer {
+background: var(–black);
+color: var(–white);
+padding-top: 65px;
+}
+
+.footer-container {
+display: grid;
+grid-template-columns: 2fr 1fr 1fr;
+gap: 60px;
+padding-bottom: 50px;
+}
+
+.footer .logo {
+color: var(–white);
+display: inline-block;
+margin-bottom: 20px;
+}
+
+.footer-brand p {
+color: #aaaaaa;
+font-size: 13px;
+max-width: 300px;
+}
+
+.footer-links {
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+.footer-links h3 {
+font-family: ‘Playfair Display’, serif;
+margin-bottom: 10px;
+}
+
+.footer-links a,
+.footer-links p {
+color: #aaaaaa;
+font-size: 12px;
+transition: 0.3s;
+}
+
+.footer-links a:hover {
+color: var(–champagne);
+}
+
+.footer-bottom {
+text-align: center;
+border-top: 1px solid #333333;
+padding: 20px;
+color: #aaaaaa;
+font-size: 11px;
+}
+
+/* =========================================
+FLOATING WHATSAPP
+========================================= */
+
+.whatsapp-float {
+position: fixed;
+bottom: 25px;
+right: 25px;
+width: 55px;
+height: 55px;
+background: #168b55;
+color: var(–white);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 27px;
+z-index: 999;
+box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+transition: 0.3s;
+}
+
+.whatsapp-float:hover {
+transform: scale(1.1);
+}
+
+/* =========================================
+ANIMATIONS
+========================================= */
+
+@keyframes fadeUp {
+
+from {
+    opacity: 0;
+    transform: translateY(30px);
+}
+to {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+}
+
+/* =========================================
+TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 992px) {
+
+.navbar {
+    gap: 15px;
+}
+.navbar a {
+    font-size: 11px;
+}
+.nav-button {
+    padding: 11px 15px;
+}
+.booking-info-container {
+    grid-template-columns: repeat(2, 1fr);
+}
+.about-container {
+    gap: 40px;
+}
+.rooms-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+.facilities-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+.booking-container {
+    gap: 35px;
+}
+
+}
+
+/* =========================================
+MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+
+.section-padding {
+    padding: 70px 0;
+}
+.header {
+    height: 75px;
+}
+.navbar {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    background: var(--white);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px 5%;
+    gap: 20px;
+    box-shadow: 0 10px 15px rgba(0,0,0,0.08);
+}
+.navbar.active {
+    display: flex;
+}
+.navbar a {
+    font-size: 14px;
+}
+.nav-button {
+    display: none;
+}
+.menu-toggle {
+    display: block;
+}
+.hero {
+    height: 75vh;
+    min-height: 550px;
+}
+.hero-content {
+    margin-left: 0;
+    padding: 25px;
+}
+.hero h1 {
+    font-size: 52px;
+}
+.hero-description {
+    font-size: 13px;
+}
+.hero-bottom {
+    left: 5%;
+    right: 5%;
+    font-size: 10px;
+}
+.booking-info-container {
+    gap: 25px 15px;
+}
+.booking-info-item i {
+    font-size: 22px;
+}
+.booking-info-item h3 {
+    font-size: 12px;
+}
+.booking-info-item p {
+    font-size: 10px;
+}
+.about-container {
+    grid-template-columns: 1fr;
+    gap: 45px;
+}
+.about-image img {
+    height: 350px;
+}
+.experience-box {
+    right: 0;
+}
+.rooms-grid {
+    grid-template-columns: 1fr;
+}
+.room-image {
+    height: 280px;
+}
+.facilities-grid {
+    grid-template-columns: 1fr 1fr;
+}
+.gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 180px;
+}
+.booking-container {
+    grid-template-columns: 1fr;
+}
+.booking-form {
+    padding: 25px 20px;
+}
+.contact-grid {
+    grid-template-columns: 1fr;
+}
+.footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+}
+.footer-brand {
+    grid-column: 1 / -1;
+}
+
+}
+
+/* =========================================
+SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 480px) {
+
+.container {
+    width: 92%;
+}
+.logo {
+    font-size: 22px;
+}
+.hero h1 {
+    font-size: 43px;
+}
+.hero-buttons {
+    flex-direction: column;
+    align-items: flex-start;
+}
+.primary-button,
+.secondary-button {
+    text-align: center;
+    width: 100%;
+}
+.hero-bottom {
+    font-size: 9px;
+}
+.booking-info-container {
+    grid-template-columns: 1fr 1fr;
+}
+.facilities-grid {
+    grid-template-columns: 1fr;
+}
+.gallery-grid {
+    grid-auto-rows: 150px;
+}
+.form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+}
+.footer-container {
+    grid-template-columns: 1fr;
+}
+.footer-brand {
+    grid-column: auto;
+}
+.contact-buttons {
+    flex-direction: column;
+}
+.contact-button,
+.whatsapp-button {
+    text-align: center;
+}
+
+}
