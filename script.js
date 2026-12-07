@@ -3,194 +3,278 @@
 // MAIN JAVASCRIPT + FIREBASE
 // ==========================================
 
-// FIREBASE IMPORTS
-import { db } from “./firebase.js”;
+import { db } from "./firebase.js";
 
 import {
-collection,
-addDoc,
-serverTimestamp
-} from “https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js”;
+    collection,
+    addDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 // ==========================================
-// 1. MOBILE NAVIGATION MENU
+// 1. CONTACT DETAILS
 // ==========================================
 
-const menuToggle = document.getElementById(“menu-toggle”);
-const navbar = document.getElementById(“navbar”);
+const hotelWhatsApp = "2349136609908";
+const hotelEmail = "jakuns704@gmail.com";
+
+// ==========================================
+// 2. MOBILE NAVIGATION
+// ==========================================
+
+const menuToggle = document.getElementById("menu-toggle");
+const navbar = document.getElementById("navbar");
 
 if (menuToggle && navbar) {
 
-menuToggle.addEventListener("click", function () {
-    navbar.classList.toggle("active");
-    const icon = menuToggle.querySelector("i");
-    if (navbar.classList.contains("active")) {
-        icon.classList.remove("fa-bars");
-        icon.classList.add("fa-times");
-    } else {
-        icon.classList.remove("fa-times");
-        icon.classList.add("fa-bars");
-    }
-});
-const navLinks = navbar.querySelectorAll("a");
-navLinks.forEach(function (link) {
-    link.addEventListener("click", function () {
-        navbar.classList.remove("active");
+    menuToggle.addEventListener("click", function () {
+
+        navbar.classList.toggle("active");
+
         const icon = menuToggle.querySelector("i");
+
         if (icon) {
-            icon.classList.remove("fa-times");
-            icon.classList.add("fa-bars");
+            icon.classList.toggle("fa-bars");
+            icon.classList.toggle("fa-times");
         }
+
     });
-});
+
+    navbar.querySelectorAll("a").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            navbar.classList.remove("active");
+
+            const icon = menuToggle.querySelector("i");
+
+            if (icon) {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+            }
+
+        });
+
+    });
 
 }
 
 // ==========================================
-// 2. BOOKING FORM
+// 3. BOOKING FORM
 // ==========================================
 
-const bookingForm = document.getElementById(“booking-form”);
-
-const hotelWhatsApp = “2349136609908”;
+const bookingForm = document.getElementById("booking-form");
 
 if (bookingForm) {
 
-const checkin = document.getElementById("checkin");
-const checkout = document.getElementById("checkout");
-// ======================================
-// 3. SET MINIMUM CHECK-IN DATE
-// ======================================
-const today = new Date();
-const todayString = [
-    today.getFullYear(),
-    String(today.getMonth() + 1).padStart(2, "0"),
-    String(today.getDate()).padStart(2, "0")
-].join("-");
-checkin.min = todayString;
-checkout.min = todayString;
-// ======================================
-// 4. CHECK-IN AND CHECK-OUT VALIDATION
-// ======================================
-checkin.addEventListener("change", function () {
-    checkout.min = checkin.value;
-    if (checkout.value && checkout.value <= checkin.value) {
-        checkout.value = "";
-    }
-});
-checkout.addEventListener("change", function () {
-    if (checkin.value && checkout.value <= checkin.value) {
-        alert("Check-out date must be after check-in date.");
-        checkout.value = "";
-    }
-});
-// ======================================
-// 5. SUBMIT BOOKING TO FIRESTORE
-// ======================================
-bookingForm.addEventListener("submit", async function (event) {
-    event.preventDefault();
-    // GET CUSTOMER INFORMATION
-    const fullname = document.getElementById("fullname").value.trim();
-    const phone = document.getElementById("phone").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const checkinDate = checkin.value;
-    const checkoutDate = checkout.value;
-    const room = document.getElementById("room").value;
-    const guests = Number(document.getElementById("guests").value);
-    const message = document.getElementById("message").value.trim();
-    // ==================================
-    // VALIDATE INFORMATION
-    // ==================================
-    if (
-        !fullname ||
-        !phone ||
-        !checkinDate ||
-        !checkoutDate ||
-        !room ||
-        !guests
-    ) {
-        alert("Please complete all required fields.");
-        return;
-    }
-    if (checkoutDate <= checkinDate) {
-        alert("Please select a valid check-out date.");
-        return;
-    }
-    if (!["Executive", "VIP"].includes(room)) {
-        alert("Please select a valid room category.");
-        return;
-    }
-    // ==================================
-    // FORMAT DATES
-    // ==================================
-    const formattedCheckin = new Date(
-        checkinDate + "T00:00:00"
-    ).toLocaleDateString("en-NG", {
-        day: "numeric",
-        month: "long",
-        year: "numeric"
+    const checkin = document.getElementById("checkin");
+    const checkout = document.getElementById("checkout");
+
+    // ======================================
+    // SET MINIMUM BOOKING DATE
+    // ======================================
+
+    const today = new Date();
+
+    const todayString = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0")
+    ].join("-");
+
+    checkin.min = todayString;
+    checkout.min = todayString;
+
+    // ======================================
+    // CHECK-IN / CHECK-OUT VALIDATION
+    // ======================================
+
+    checkin.addEventListener("change", function () {
+
+        checkout.min = checkin.value;
+
+        if (checkout.value && checkout.value <= checkin.value) {
+            checkout.value = "";
+        }
+
     });
-    const formattedCheckout = new Date(
-        checkoutDate + "T00:00:00"
-    ).toLocaleDateString("en-NG", {
-        day: "numeric",
-        month: "long",
-        year: "numeric"
+
+    checkout.addEventListener("change", function () {
+
+        if (checkin.value && checkout.value <= checkin.value) {
+
+            alert("Check-out date must be after check-in date.");
+
+            checkout.value = "";
+
+        }
+
     });
-    // ==================================
-    // CALCULATE NUMBER OF NIGHTS
-    // ==================================
-    const firstDate = new Date(checkinDate + "T00:00:00");
-    const lastDate = new Date(checkoutDate + "T00:00:00");
-    const nights = Math.round(
-        (lastDate - firstDate) / (1000 * 60 * 60 * 24)
-    );
-    // ==================================
-    // PREPARE BOOKING INFORMATION
-    // ==================================
-    const bookingData = {
-        name: fullname,
-        phone: phone,
-        email: email,
-        checkIn: checkinDate,
-        checkOut: checkoutDate,
-        roomType: room,
-        guests: guests,
-        message: message,
-        status: "Pending",
-        nights: nights,
-        createdAt: serverTimestamp()
-    };
-    // ==================================
-    // PREVENT MULTIPLE SUBMISSIONS
-    // ==================================
-    const submitButton = bookingForm.querySelector(
-        'button[type="submit"]'
-    );
-    const originalButtonText = submitButton
-        ? submitButton.textContent
-        : "";
-    if (submitButton) {
-        submitButton.disabled = true;
-        submitButton.textContent = "Submitting...";
-    }
-    try {
+
+    // ======================================
+    // SUBMIT RESERVATION
+    // ======================================
+
+    bookingForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        // GET CUSTOMER INFORMATION
+
+        const fullname = document.getElementById("fullname").value.trim();
+
+        const phone = document.getElementById("phone").value.trim();
+
+        const email = document.getElementById("email").value.trim();
+
+        const checkinDate = checkin.value;
+
+        const checkoutDate = checkout.value;
+
+        const room = document.getElementById("room").value;
+
+        const guests = Number(document.getElementById("guests").value);
+
+        const message = document.getElementById("message").value.trim();
+
         // ==================================
-        // SAVE BOOKING TO FIRESTORE
+        // VALIDATE FORM
         // ==================================
-        const bookingRef = await addDoc(
-            collection(db, "bookings"),
-            bookingData
+
+        if (
+            !fullname ||
+            !phone ||
+            !checkinDate ||
+            !checkoutDate ||
+            !room ||
+            !guests
+        ) {
+
+            alert("Please complete all required fields.");
+
+            return;
+
+        }
+
+        if (checkoutDate <= checkinDate) {
+
+            alert("Please select a valid check-out date.");
+
+            return;
+
+        }
+
+        if (!["Executive", "VIP"].includes(room)) {
+
+            alert("Please select a valid room category.");
+
+            return;
+
+        }
+
+        // ==================================
+        // FORMAT DATES
+        // ==================================
+
+        const formattedCheckin = new Date(
+            checkinDate + "T00:00:00"
+        ).toLocaleDateString("en-NG", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+
+        const formattedCheckout = new Date(
+            checkoutDate + "T00:00:00"
+        ).toLocaleDateString("en-NG", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+
+        // ==================================
+        // CALCULATE NIGHTS
+        // ==================================
+
+        const firstDate = new Date(checkinDate + "T00:00:00");
+
+        const lastDate = new Date(checkoutDate + "T00:00:00");
+
+        const nights = Math.round(
+            (lastDate - firstDate) / (1000 * 60 * 60 * 24)
         );
-        console.log("Booking saved successfully:", bookingRef.id);
-        // ==================================
-        // CREATE WHATSAPP MESSAGE
-        // ==================================
-        const bookingMessage =
 
-`HELLO JAYKUNS LOUNGE,
+        // ==================================
+        // PREPARE BOOKING DATA
+        // ==================================
 
-I would like to make a room reservation.
+        const bookingData = {
+
+            name: fullname,
+
+            phone: phone,
+
+            email: email,
+
+            checkIn: checkinDate,
+
+            checkOut: checkoutDate,
+
+            roomType: room,
+
+            guests: guests,
+
+            message: message,
+
+            status: "Pending",
+
+            nights: nights,
+
+            createdAt: serverTimestamp()
+
+        };
+
+        // ==================================
+        // PREVENT DOUBLE SUBMISSION
+        // ==================================
+
+        const submitButton = bookingForm.querySelector(
+            'button[type="submit"]'
+        );
+
+        const originalButtonText = submitButton
+            ? submitButton.textContent
+            : "";
+
+        if (submitButton) {
+
+            submitButton.disabled = true;
+
+            submitButton.textContent = "Submitting...";
+
+        }
+
+        try {
+
+            // ==================================
+            // SAVE TO FIREBASE
+            // ==================================
+
+            const bookingRef = await addDoc(
+                collection(db, "bookings"),
+                bookingData
+            );
+
+            console.log("Reservation saved:", bookingRef.id);
+
+            // ==================================
+            // CREATE RESERVATION MESSAGE
+            // ==================================
+
+            const bookingMessage =
+
+`JAYKUNS LOUNGE
+NEW RESERVATION REQUEST
 
 CUSTOMER DETAILS
 
@@ -198,7 +282,7 @@ Full Name: ${fullname}
 
 Phone Number: ${phone}
 
-Email: ${email || “Not provided”}
+Email: ${email || "Not provided"}
 
 BOOKING DETAILS
 
@@ -215,58 +299,114 @@ Number of Nights: ${nights}
 Number of Guests: ${guests}
 
 Additional Information:
-${message || “None”}
+${message || "None"}
 
-Please confirm room availability and the applicable price.
+Please confirm room availability and applicable room price.
 
 Thank you.
+JAYKUNS LOUNGE WEBSITE`;
 
-JAYKUNS LOUNGE WEBSITE RESERVATION`;
+            // ==================================
+            // ASK CUSTOMER HOW TO SEND
+            // ==================================
 
-        // ==================================
-        // OPEN WHATSAPP
-        // ==================================
-        const whatsappURL =
-            "https://wa.me/" +
-            hotelWhatsApp +
-            "?text=" +
-            encodeURIComponent(bookingMessage);
-        alert(
-            "Your reservation request has been saved successfully! You will now be redirected to WhatsApp."
-        );
-        bookingForm.reset();
-        checkout.min = todayString;
-        window.location.href = whatsappURL;
-    } catch (error) {
-        console.error("Booking submission error:", error);
-        alert(
-            "Sorry, your booking could not be submitted. Please check your internet connection and try again."
-        );
-    } finally {
-        if (submitButton) {
-            submitButton.disabled = false;
-            submitButton.textContent = originalButtonText;
+            const sendByEmail = confirm(
+                "Your reservation has been saved!\n\n" +
+                "Press OK to send the reservation to Jaykuns Lounge by EMAIL.\n\n" +
+                "Press CANCEL to send it through WHATSAPP."
+            );
+
+            // ==================================
+            // EMAIL OPTION
+            // ==================================
+
+            if (sendByEmail) {
+
+                const subject = encodeURIComponent(
+                    "New Room Reservation - Jaykuns Lounge"
+                );
+
+                const body = encodeURIComponent(bookingMessage);
+
+                const emailURL =
+                    "mailto:" +
+                    hotelEmail +
+                    "?subject=" +
+                    subject +
+                    "&body=" +
+                    body;
+
+                window.location.href = emailURL;
+
+            }
+
+            // ==================================
+            // WHATSAPP OPTION
+            // ==================================
+
+            else {
+
+                const whatsappURL =
+                    "https://wa.me/" +
+                    hotelWhatsApp +
+                    "?text=" +
+                    encodeURIComponent(bookingMessage);
+
+                window.location.href = whatsappURL;
+
+            }
+
+            // ==================================
+            // RESET FORM
+            // ==================================
+
+            bookingForm.reset();
+
+            checkout.min = todayString;
+
         }
-    }
-});
+
+        catch (error) {
+
+            console.error("Reservation error:", error);
+
+            alert(
+                "Sorry, your reservation could not be saved. Please check your internet connection and try again."
+            );
+
+        }
+
+        finally {
+
+            if (submitButton) {
+
+                submitButton.disabled = false;
+
+                submitButton.textContent = originalButtonText;
+
+            }
+
+        }
+
+    });
 
 }
 
 // ==========================================
-// 6. FOOTER CURRENT YEAR
+// 4. FOOTER YEAR
 // ==========================================
 
-const footerYear = document.querySelector(”.footer-bottom p”);
+const footerYear = document.querySelector(".footer-bottom p");
 
 if (footerYear) {
 
-footerYear.innerHTML =
-    `&copy; ${new Date().getFullYear()} Jaykuns Lounge. All Rights Reserved.`;
+    footerYear.innerHTML =
+        `&copy; ${new Date().getFullYear()} Jaykuns Lounge. All Rights Reserved.`;
 
 }
 
 // ==========================================
-// 7. CONSOLE MESSAGE
+// 5. CONSOLE MESSAGE
 // ==========================================
 
-console.log(“Jaykuns Lounge Website Connected Successfully.”);
+console.log("Jaykuns Lounge Website Connected Successfully.");
