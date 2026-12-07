@@ -1,7 +1,16 @@
 // ==========================================
 // JAYKUNS LOUNGE
-// MAIN JAVASCRIPT
+// MAIN JAVASCRIPT + FIREBASE
 // ==========================================
+
+// FIREBASE IMPORTS
+import { db } from “./firebase.js”;
+
+import {
+collection,
+addDoc,
+serverTimestamp
+} from “https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js”;
 
 // ==========================================
 // 1. MOBILE NAVIGATION MENU
@@ -23,14 +32,15 @@ menuToggle.addEventListener("click", function () {
         icon.classList.add("fa-bars");
     }
 });
-// Close menu when a link is clicked
 const navLinks = navbar.querySelectorAll("a");
 navLinks.forEach(function (link) {
     link.addEventListener("click", function () {
         navbar.classList.remove("active");
         const icon = menuToggle.querySelector("i");
-        icon.classList.remove("fa-times");
-        icon.classList.add("fa-bars");
+        if (icon) {
+            icon.classList.remove("fa-times");
+            icon.classList.add("fa-bars");
+        }
     });
 });
 
@@ -41,8 +51,6 @@ navLinks.forEach(function (link) {
 // ==========================================
 
 const bookingForm = document.getElementById(“booking-form”);
-
-// HOTEL WHATSAPP NUMBER
 
 const hotelWhatsApp = “2349136609908”;
 
@@ -66,26 +74,20 @@ checkout.min = todayString;
 // ======================================
 checkin.addEventListener("change", function () {
     checkout.min = checkin.value;
-    if (
-        checkout.value &&
-        checkout.value <= checkin.value
-    ) {
+    if (checkout.value && checkout.value <= checkin.value) {
         checkout.value = "";
     }
 });
 checkout.addEventListener("change", function () {
-    if (
-        checkin.value &&
-        checkout.value <= checkin.value
-    ) {
+    if (checkin.value && checkout.value <= checkin.value) {
         alert("Check-out date must be after check-in date.");
         checkout.value = "";
     }
 });
 // ======================================
-// 5. SUBMIT BOOKING REQUEST
+// 5. SUBMIT BOOKING TO FIRESTORE
 // ======================================
-bookingForm.addEventListener("submit", function (event) {
+bookingForm.addEventListener("submit", async function (event) {
     event.preventDefault();
     // GET CUSTOMER INFORMATION
     const fullname = document.getElementById("fullname").value.trim();
@@ -94,7 +96,7 @@ bookingForm.addEventListener("submit", function (event) {
     const checkinDate = checkin.value;
     const checkoutDate = checkout.value;
     const room = document.getElementById("room").value;
-    const guests = document.getElementById("guests").value;
+    const guests = Number(document.getElementById("guests").value);
     const message = document.getElementById("message").value.trim();
     // ==================================
     // VALIDATE INFORMATION
@@ -112,6 +114,10 @@ bookingForm.addEventListener("submit", function (event) {
     }
     if (checkoutDate <= checkinDate) {
         alert("Please select a valid check-out date.");
+        return;
+    }
+    if (!["Executive", "VIP"].includes(room)) {
+        alert("Please select a valid room category.");
         return;
     }
     // ==================================
@@ -140,9 +146,47 @@ bookingForm.addEventListener("submit", function (event) {
         (lastDate - firstDate) / (1000 * 60 * 60 * 24)
     );
     // ==================================
-    // CREATE WHATSAPP BOOKING MESSAGE
+    // PREPARE BOOKING INFORMATION
     // ==================================
-    const bookingMessage =
+    const bookingData = {
+        name: fullname,
+        phone: phone,
+        email: email,
+        checkIn: checkinDate,
+        checkOut: checkoutDate,
+        roomType: room,
+        guests: guests,
+        message: message,
+        status: "Pending",
+        nights: nights,
+        createdAt: serverTimestamp()
+    };
+    // ==================================
+    // PREVENT MULTIPLE SUBMISSIONS
+    // ==================================
+    const submitButton = bookingForm.querySelector(
+        'button[type="submit"]'
+    );
+    const originalButtonText = submitButton
+        ? submitButton.textContent
+        : "";
+    if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
+    }
+    try {
+        // ==================================
+        // SAVE BOOKING TO FIRESTORE
+        // ==================================
+        const bookingRef = await addDoc(
+            collection(db, "bookings"),
+            bookingData
+        );
+        console.log("Booking saved successfully:", bookingRef.id);
+        // ==================================
+        // CREATE WHATSAPP MESSAGE
+        // ==================================
+        const bookingMessage =
 
 `HELLO JAYKUNS LOUNGE,
 
@@ -157,6 +201,8 @@ Phone Number: ${phone}
 Email: ${email || “Not provided”}
 
 BOOKING DETAILS
+
+Booking Reference: ${bookingRef.id}
 
 Room Category: ${room}
 
@@ -177,19 +223,31 @@ Thank you.
 
 JAYKUNS LOUNGE WEBSITE RESERVATION`;
 
-    // ==================================
-    // OPEN WHATSAPP
-    // ==================================
-    const whatsappURL =
-        "https://wa.me/" +
-        hotelWhatsApp +
-        "?text=" +
-        encodeURIComponent(bookingMessage);
-    window.open(
-        whatsappURL,
-        "_blank",
-        "noopener,noreferrer"
-    );
+        // ==================================
+        // OPEN WHATSAPP
+        // ==================================
+        const whatsappURL =
+            "https://wa.me/" +
+            hotelWhatsApp +
+            "?text=" +
+            encodeURIComponent(bookingMessage);
+        alert(
+            "Your reservation request has been saved successfully! You will now be redirected to WhatsApp."
+        );
+        bookingForm.reset();
+        checkout.min = todayString;
+        window.location.href = whatsappURL;
+    } catch (error) {
+        console.error("Booking submission error:", error);
+        alert(
+            "Sorry, your booking could not be submitted. Please check your internet connection and try again."
+        );
+    } finally {
+        if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.textContent = originalButtonText;
+        }
+    }
 });
 
 }
@@ -211,4 +269,4 @@ footerYear.innerHTML =
 // 7. CONSOLE MESSAGE
 // ==========================================
 
-console.log(“Jaykuns Lounge Website Loaded Successfully.”);
+console.log(“Jaykuns Lounge Website Connected Successfully.”);
