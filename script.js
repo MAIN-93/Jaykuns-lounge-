@@ -1,5 +1,5 @@
 // ==========================================
-// JAYKUNS LOUNGE h
+// JAYKUNS LOUNGE 
 // MAIN JAVASCRIPT + FIREBASE
 // ==========================================
 
